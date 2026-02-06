@@ -1,0 +1,20 @@
+<div class="task-item" [class.completed]="task.completed">
+  <input
+    type="checkbox"
+    [checked]="task.completed"
+    (change)="onToggle()"
+    class="task-checkbox"
+  />
+  <div class="task-content">
+    <h3 class="task-title" [class.strike]="task.completed">{{ task.title }}</h3>
+    <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+    <div class="task-meta">
+      <span class="task-priority" [class]="task.priority">{{ task.priority }}</span>
+      <span class="task-due" *ngIf="task.dueDate">Due: {{ task.dueDate | date:'short' }}</span>
+    </div>
+  </div>
+  <div class="task-actions">
+    <button class="btn-edit" (click)="onEdit()" title="Edit">✏️</button>
+    <button class="btn-delete" (click)="onDelete()" title="Delete">🗑️</button>
+  </div>
+</div>

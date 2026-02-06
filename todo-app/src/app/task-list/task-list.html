@@ -1,0 +1,43 @@
+<div class="task-list-container">
+  <h1>Todo List</h1>
+
+  <app-task-form
+    [taskToEdit]="editingTask"
+    (save)="onSave($event)"
+    (cancel)="onCancelEdit()"
+  ></app-task-form>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label>Filter:</label>
+      <select [(ngModel)]="filter" (change)="onFilterChange()">
+        <option value="all">All</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+
+    <div class="search-group">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+        placeholder="Search tasks..."
+      />
+    </div>
+  </div>
+
+  <div class="task-list">
+    <app-task-item
+      *ngFor="let task of filteredTasks"
+      [task]="task"
+      (toggleComplete)="onToggleComplete($event)"
+      (delete)="onDelete($event)"
+      (edit)="onEdit($event)"
+    ></app-task-item>
+
+    <p *ngIf="filteredTasks.length === 0" class="no-tasks">
+      {{ searchQuery ? 'No tasks match your search.' : 'No tasks yet. Add one above!' }}
+    </p>
+  </div>
+</div>

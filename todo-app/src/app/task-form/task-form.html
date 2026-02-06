@@ -1,0 +1,55 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+  <div class="form-group">
+    <label for="title">Title *</label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      placeholder="Enter task title"
+      class="form-input"
+    />
+    <div *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched" class="error">
+      Title is required.
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      placeholder="Enter task description (optional)"
+      class="form-textarea"
+    ></textarea>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="dueDate">Due Date</label>
+      <input
+        id="dueDate"
+        type="date"
+        formControlName="dueDate"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priority</label>
+      <select id="priority" formControlName="priority" class="form-select">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" [disabled]="taskForm.invalid" class="btn-primary">
+      {{ taskToEdit ? 'Update Task' : 'Add Task' }}
+    </button>
+    <button type="button" *ngIf="taskToEdit" (click)="onCancel()" class="btn-secondary">
+      Cancel
+    </button>
+  </div>
+</form>
